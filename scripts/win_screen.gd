@@ -40,10 +40,27 @@ func _on_hall_of_fame_button_pressed():
 	)
 
 	var url = (
-		"https://www.mywiel.de/games/super-sam/leaderboard/"
+		get_website_url() + "/games/super-sam/leaderboard/"
 		+ "?coins=" + str(final_coins)
 		+ "&time_ms=" + str(final_time_ms)
 		+ "&game_version=" + game_version
 	)
 
 	OS.shell_open(url)
+	
+	
+func get_website_url() -> String:
+	if OS.has_feature("web"):
+		var origin = JavaScriptBridge.eval("window.location.origin")
+		if origin is String and not origin.is_empty():
+			return origin
+
+	return "https://www.mywiel.de"
+	
+	
+	
+	
+	
+	
+	
+	

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dexnf43l2jpqw"]
+
+[ext_resource type="Texture2D" uid="uid://cxqorwq16yajk" path="res://assets/tiles/spritesheet.png" id="1_ccfco"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ccfco"]
+texture = ExtResource("1_ccfco")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-87.87602, -128, 128, -128, 128, 128, -59.630157, 128, -100.42973, -65.90703)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-128, -128, 128, -128, 128, -40.79959, -128, -37.661163)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-128, -128, 106.706604, -128, 94.15286, -56.49173, 59.630157, 128, -128, 128)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-97.291306, 128, -97.291306, -65.90703, -128, -128, 112.98346, -128, 94.15286, -65.90703, 91.014435, 128)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-128, -128, 128, -128, 128, 128, -128, 128)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-62.768585, -128, -69.04544, 128, -37.661163, 128, -31.384308, -128)
+1:1/0 = 0
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(12.553711, -128, 59.630157, -128, 59.630157, 128, 15.692139, 128)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-97.291306, -128, -94.15288, 128, 97.29129, 128, 100.42972, -128)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-128, -128, 128, -128, 128, 128, -128, 128)
+
+[sub_resource type="TileSet" id="TileSet_y5506"]
+tile_size = Vector2i(16, 256)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 2
+sources/0 = SubResource("TileSetAtlasSource_ccfco")
+
+[node name="TileMap" type="TileMap" unique_id=1185652250]
+tile_set = SubResource("TileSet_y5506")
+format = 2

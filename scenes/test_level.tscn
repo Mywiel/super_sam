@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://dserygm47qcfb"]
+
+[ext_resource type="Texture2D" uid="uid://ltgj7qrd2c6f" path="res://assets/textures/bg/Fading_Sky-Night_04-512x512.png" id="1_dw7u0"]
+[ext_resource type="PackedScene" uid="uid://c4whvwpsbxky6" path="res://scenes/start.tscn" id="2_dw7u0"]
+[ext_resource type="PackedScene" uid="uid://ckwncc7mrxo7w" path="res://scenes/ui_layer.tscn" id="3_fyxdr"]
+[ext_resource type="FontFile" uid="uid://4uexh4w6tyq3" path="res://assets/fonts/PressStart2P-Regular.ttf" id="4_kpk0m"]
+[ext_resource type="Script" uid="uid://df67g58jwohk0" path="res://scripts/pause_menu.gd" id="5_qs1vn"]
+[ext_resource type="FontFile" uid="uid://choyo6bck2lge" path="res://assets/fonts/Kenney Pixel Square.ttf" id="6_13hs1"]
+[ext_resource type="PackedScene" uid="uid://vk3xr8v6tguj" path="res://scenes/deathzone.tscn" id="7_fptmo"]
+[ext_resource type="PackedScene" uid="uid://cf0o4vaclcb5e" path="res://scenes/exit.tscn" id="8_bakr3"]
+[ext_resource type="PackedScene" uid="uid://chjgdhevwhbul" path="res://scenes/audio_player_world.tscn" id="9_jqmoj"]
+[ext_resource type="AudioStream" uid="uid://bm3pxc0h8ke1g" path="res://assets/audio/scary-music-box-for-spooky-scenes.mp3" id="10_ni2ok"]
+[ext_resource type="PackedScene" uid="uid://dexnf43l2jpqw" path="res://scenes/ice_tile_map.tscn" id="11_fyxdr"]
+[ext_resource type="PackedScene" uid="uid://b2vjew4xlgp6k" path="res://scenes/player_green.tscn" id="12_fyxdr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hnsbs"]
+font = ExtResource("4_kpk0m")
+font_size = 20
+font_color = Color(0.6, 1, 1, 1)
+outline_size = 2
+outline_color = Color(0, 0.09019608, 1, 1)
+
+[node name="Level_6" type="Node2D" unique_id=1560289604]
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=811930366]
+layer = -100
+
+[node name="Background" type="TextureRect" parent="BackgroundLayer" unique_id=2066880222]
+z_index = -5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -243.0
+offset_right = 24.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_dw7u0")
+stretch_mode = 6
+
+[node name="Start" parent="." unique_id=1298877752 instance=ExtResource("2_dw7u0")]
+position = Vector2(39, -56)
+
+[node name="UI_Layer" parent="." unique_id=86461993 instance=ExtResource("3_fyxdr")]
+
+[node name="HUD" parent="UI_Layer" index="0" unique_id=14078253]
+mouse_filter = 2
+
+[node name="WinScreen" parent="UI_Layer" index="1" unique_id=1146077359]
+mouse_filter = 2
+
+[node name="LevelResultLabel" type="Label" parent="UI_Layer" unique_id=1635814093]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -24.5
+offset_right = 150.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.17412439, 0.7119773, 0.7502662, 1)
+theme_override_fonts/font = ExtResource("4_kpk0m")
+theme_override_font_sizes/font_size = 18
+text = "LEVEL COMPLETE!
+COINS: 12"
+label_settings = SubResource("LabelSettings_hnsbs")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseMenu" type="Control" parent="UI_Layer" unique_id=1340248374]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_qs1vn")
+
+[node name="PauseLabel" type="Label" parent="UI_Layer/PauseMenu" unique_id=497066975]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = -66.0
+offset_right = 25.0
+offset_bottom = -43.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_colors/font_shadow_color = Color(7.188431, 7.283393, 1.5856801, 1)
+theme_override_colors/font_outline_color = Color(0.80784315, 0.8117647, 0.5058824, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6_13hs1")
+theme_override_font_sizes/font_size = 24
+text = "PAUSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseButton" type="Button" parent="UI_Layer" unique_id=2146878624]
+process_mode = 3
+offset_left = 445.0
+offset_top = 5.0
+offset_right = 460.0
+offset_bottom = 27.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "II"
+
+[node name="Deathzone" parent="." unique_id=306199905 instance=ExtResource("7_fptmo")]
+position = Vector2(265, 281)
+
+[node name="Exit" parent="." unique_id=1246973564 instance=ExtResource("8_bakr3")]
+z_index = -1
+position = Vector2(4692, -624)
+
+[node name="Audio_Player_World" parent="." unique_id=555328375 instance=ExtResource("9_jqmoj")]
+
+[node name="LevelMusic" type="AudioStreamPlayer" parent="." unique_id=890245373]
+stream = ExtResource("10_ni2ok")
+volume_db = -5.0
+autoplay = true
+
+[node name="TestSpawn" type="Marker2D" parent="." unique_id=374054673]
+visible = false
+position = Vector2(2921, -416)
+
+[node name="Label" type="Label" parent="TestSpawn" unique_id=1858427815]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+text = "TestSpawn"
+
+[node name="TileMap" parent="." unique_id=1185652250 instance=ExtResource("11_fyxdr")]
+scale = Vector2(0.15, 0.15)
+layer_0/tile_data = PackedInt32Array(131036, 0, 0, 196572, 0, 1, 262108, 0, 1, 327644, 0, 1, 393180, 0, 1, 458716, 0, 1, 524252, 0, 1, 131052, 65536, 0, 196588, 65536, 1, 131068, 65536, 0, 196604, 65536, 1, 65548, 65536, 0, 131084, 65536, 1, 65564, 65536, 0, 131100, 65536, 1, 65580, 65536, 0, 131116, 65536, 1, 65596, 65536, 0, 131132, 65536, 1, 65612, 65536, 0, 131148, 65536, 1, 65628, 65536, 0, 131164, 65536, 1, 65644, 131072, 0, 131180, 131072, 1, 132, 196608, 0, 65668, 196608, 1, 131204, 196608, 1, 196740, 196608, 1, 262276, 196608, 1, 262124, 65536, 1, 262140, 65536, 1, 196620, 65536, 1, 196621, 65536, 1, 196622, 65536, 1, 196623, 65536, 1, 196624, 65536, 1, 196625, 65536, 1, 196626, 65536, 1, 196627, 65536, 1, 196628, 65536, 1, 196629, 65536, 1, 196630, 65536, 1, 196631, 65536, 1, 196632, 65536, 1, 196633, 65536, 1, 196634, 65536, 1, 196635, 65536, 1, 196636, 65536, 1, 196637, 65536, 1, 196638, 65536, 1, 196639, 65536, 1, 196640, 65536, 1, 196641, 65536, 1, 196642, 65536, 1, 196643, 65536, 1, 196644, 65536, 1, 196645, 65536, 1, 196646, 65536, 1, 196647, 65536, 1, 196648, 65536, 1, 196649, 65536, 1, 196650, 65536, 1, 196651, 65536, 1, 196652, 65536, 1, 196653, 65536, 1, 196654, 65536, 1, 196655, 65536, 1, 196656, 65536, 1, 196657, 65536, 1, 196658, 65536, 1, 196659, 65536, 1, 196660, 65536, 1, 196661, 65536, 1, 196662, 65536, 1, 196663, 65536, 1, 196664, 65536, 1, 196665, 65536, 1, 196666, 65536, 1, 196667, 65536, 1, 196668, 65536, 1, 196669, 65536, 1, 196670, 65536, 1, 196671, 65536, 1, 196687, 65536, 1, 196703, 65536, 1, 196716, 131072, 1, 196702, 65536, 1, 327660, 65536, 1, 327676, 65536, 1, 393196, 65536, 1, 393212, 65536, 1, 458732, 65536, 1, 458748, 65536, 1, 524268, 65536, 1, 524284, 65536, 1, 262156, 65536, 1, 327692, 65536, 1, 393228, 65536, 1, 458764, 65536, 1, 262172, 65536, 1, 327708, 65536, 1, 393244, 65536, 1, 458780, 65536, 1, 262188, 65536, 1, 327724, 65536, 1, 393260, 65536, 1, 458796, 65536, 1, 262204, 65536, 1, 327740, 65536, 1, 393276, 65536, 1, 458812, 65536, 1, 262220, 65536, 1, 327756, 65536, 1, 393291, 65536, 1, 458827, 65536, 1, 262252, 131072, 1, 327788, 131072, 1, 393324, 131072, 1, 458860, 131072, 1, 262236, 65536, 1, 327772, 65536, 1, 393308, 65536, 1, 458844, 65536, 1, 458828, 65536, 1, 393295, 65536, 1, 393294, 65536, 1, 327812, 196608, 1, 393348, 196608, 1, 458884, 196608, 1, 65505, 196608, 1, -31, 196608, 1, -65567, 196608, 1, -131103, 196608, 1, -196639, 196608, 1, -262175, 196608, 0, -65381, 196608, 0, 155, 196608, 1, -130893, 196608, 0, -65357, 196608, 1, 65691, 196608, 1, 131227, 196608, 1, 196763, 196608, 1, 262299, 196608, 1, 327835, 196608, 1, 393371, 196608, 1, 458907, 196608, 1, 179, 196608, 1, 65715, 196608, 1, 131251, 196608, 1, 196787, 196608, 1, 262323, 196608, 1, 327859, 196608, 1, 393395, 196608, 1, 458931, 196608, 1, -65327, 0, 0, 209, 0, 1, 65745, 0, 1, 131281, 0, 1, 196817, 0, 1, 262353, 0, 1, 327889, 0, 1, 393425, 0, 1, 458961, 0, 1, -65311, 65536, 0, 225, 65536, 1, -65295, 65536, 0, 241, 65536, 1, -65279, 65536, 0, 257, 65536, 1, -65263, 65536, 0, 273, 65536, 1, -65247, 131072, 0, 289, 131072, 1, 65761, 65536, 1, 65777, 65536, 1, 65793, 65536, 1, 65825, 131072, 1, 65809, 65536, 1, 131297, 65536, 1, 196833, 65536, 1, 262369, 65536, 1, 327905, 65536, 1, 393441, 65536, 1, 458977, 65536, 1, 131313, 65536, 1, 196849, 65536, 1, 262385, 65536, 1, 327921, 65536, 1, 393457, 65536, 1, 458993, 65536, 1, 131329, 65536, 1, 196865, 65536, 1, 262401, 65536, 1, 327937, 65536, 1, 393473, 65536, 1, 459009, 65536, 1, 131345, 65536, 1, 196881, 65536, 1, 262417, 65536, 1, 327953, 65536, 1, 393489, 65536, 1, 459025, 65536, 1, 131361, 131072, 1, 196897, 131072, 1, 262433, 131072, 1, 327969, 131072, 1, 393505, 131072, 1, 459041, 131072, 1)
+
+[node name="Player" parent="." unique_id=969954667 instance=ExtResource("12_fyxdr")]
+position = Vector2(55, 33)
+
+[connection signal="pressed" from="UI_Layer/PauseButton" to="UI_Layer/PauseMenu" method="_on_pause_button_pressed"]
+
+[editable path="UI_Layer"]

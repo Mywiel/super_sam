@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://ppyawysddcbw" path="res://assets/textures/spooky/R.I.P-4.png" id="18_ishhe"]
 [ext_resource type="Texture2D" uid="uid://kkoqgvsbeanl" path="res://assets/textures/spooky/Pumpkin-1-sheet.png" id="18_vds1t"]
 [ext_resource type="Texture2D" uid="uid://cs36l05gbtib7" path="res://assets/textures/spooky/main-ground-1.png" id="19_gnwwf"]
+[ext_resource type="Texture2D" uid="uid://cv4bhwmlg8nav" path="res://assets/textures/spooky/Grabstein mit RKP-Gravur.png" id="19_w2ohj"]
 [ext_resource type="Texture2D" uid="uid://d2pjpckcs6xck" path="res://assets/textures/spooky/tree-1.png" id="20_gnwwf"]
 [ext_resource type="PackedScene" uid="uid://02v68t1awvxx" path="res://scenes/jump_pad_lila.tscn" id="21_5kbkd"]
 [ext_resource type="PackedScene" uid="uid://sjkpqn47ms6p" path="res://scenes/coin.tscn" id="22_u88kh"]
@@ -454,9 +455,9 @@ texture = ExtResource("18_ishhe")
 [node name="grave5" type="Sprite2D" parent="Things" unique_id=338298605]
 modulate = Color(1, 1, 1, 0.7254902)
 z_index = -1
-position = Vector2(1109, -99.00001)
-scale = Vector2(0.12499999, 0.12920792)
-texture = ExtResource("18_ishhe")
+position = Vector2(1109, -101)
+scale = Vector2(0.041, 0.043)
+texture = ExtResource("19_w2ohj")
 
 [node name="ground" type="Sprite2D" parent="Things" unique_id=306635098]
 z_index = -2

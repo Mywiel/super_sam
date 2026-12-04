@@ -6,6 +6,7 @@ class_name Player
 @export var jump_force = 200
 @export var jump_buffer_time: float = 0.12
 @export var jump_sound_enabled: bool = true
+@export var slippery_level: bool = false
 
 @onready var animated_sprite = $AnimatedSprite2D
 
@@ -77,8 +78,17 @@ func _physics_process(delta):
 	
 	if direction != 0:
 		animated_sprite.flip_h = direction < 0
+		
+	if slippery_level:
+		if direction !=0:
+			velocity.x = move_toward(velocity.x, direction * speed, 250.0 * delta)
+		else:
+			velocity.x = move_toward(velocity.x, 0, 60.0 * delta)
+			
+	else:
 	
-	velocity.x = direction * speed
+		velocity.x = direction * speed
+		
 	move_and_slide()
 	update_animations(direction)
 	
