@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cp08bhxlx7ax1"
-path="res://.godot/imported/index-v005.apple-touch-icon.png-bb1385e6fb8c122209ed2847a1e5412f.ctex"
+uid="uid://bjn1sh3ojv0lu"
+path="res://.godot/imported/snowman.png-bcc61356b2b6b86a728b0a7d3b3f414a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://web-export/index-v005.apple-touch-icon.png"
-dest_files=["res://.godot/imported/index-v005.apple-touch-icon.png-bb1385e6fb8c122209ed2847a1e5412f.ctex"]
+source_file="res://assets/textures/xmas/snowman.png"
+dest_files=["res://.godot/imported/snowman.png-bcc61356b2b6b86a728b0a7d3b3f414a.ctex"]
 
 [params]
 

@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://dwxmocwmk71k0"]
+
+[ext_resource type="Script" uid="uid://db2f2g27v3yi2" path="res://scripts/player.gd" id="1_8tvpq"]
+[ext_resource type="Texture2D" uid="uid://bbgnc50oq8m14" path="res://assets/textures/player/santa_fall.png" id="2_8tvpq"]
+[ext_resource type="Texture2D" uid="uid://c7vky6ywjwuf4" path="res://assets/textures/player/Santa_Idle/Idle (1).png" id="3_3w6mt"]
+[ext_resource type="Texture2D" uid="uid://d0x1h4l26lt0q" path="res://assets/textures/player/santa_jump.png" id="4_8tvpq"]
+[ext_resource type="Texture2D" uid="uid://d3cdrxtixwm51" path="res://assets/textures/player/Santa_Idle/Idle (2).png" id="4_h0p5d"]
+[ext_resource type="Texture2D" uid="uid://bhmn3ahfwddph" path="res://assets/textures/player/Santa_Idle/Idle (3).png" id="5_qbnua"]
+[ext_resource type="Texture2D" uid="uid://bu2ie3g52ymlq" path="res://assets/textures/player/Santa_Idle/Idle (4).png" id="6_f7evs"]
+[ext_resource type="Texture2D" uid="uid://dwvjese0ganuj" path="res://assets/textures/player/Santa_Idle/Idle (5).png" id="7_qqgiq"]
+[ext_resource type="Texture2D" uid="uid://cjdgb1d14wn83" path="res://assets/textures/player/Santa_Idle/Idle (6).png" id="8_4oeue"]
+[ext_resource type="Texture2D" uid="uid://mgaptr2mxh4j" path="res://assets/textures/player/Santa_Idle/Idle (7).png" id="9_r6i8p"]
+[ext_resource type="Texture2D" uid="uid://b2tamb4dhcltf" path="res://assets/textures/player/Santa_Idle/Idle (8).png" id="10_ejgbb"]
+[ext_resource type="Texture2D" uid="uid://cjbjdv1pmvf25" path="res://assets/textures/player/Santa_Idle/Idle (9).png" id="11_jbbr3"]
+[ext_resource type="Texture2D" uid="uid://kw0w6i05cu6q" path="res://assets/textures/player/Santa_Idle/Idle (10).png" id="12_aniul"]
+[ext_resource type="Texture2D" uid="uid://bad6125l2pph4" path="res://assets/textures/player/Santa_Idle/Idle (11).png" id="13_t0fot"]
+[ext_resource type="Texture2D" uid="uid://br8y1gx5isdm" path="res://assets/textures/player/Santa_Idle/Idle (12).png" id="14_ttuo5"]
+[ext_resource type="Texture2D" uid="uid://cccbm4ml0265n" path="res://assets/textures/player/Santa_Idle/Idle (13).png" id="15_1u8vj"]
+[ext_resource type="Texture2D" uid="uid://bhj0l3tfpupsh" path="res://assets/textures/player/Santa_Idle/Idle (14).png" id="16_e8dwn"]
+[ext_resource type="Texture2D" uid="uid://ct8csbr3rruk" path="res://assets/textures/player/Santa_Idle/Idle (15).png" id="17_4uo4g"]
+[ext_resource type="Texture2D" uid="uid://cb1l5qic1vrkq" path="res://assets/textures/player/Santa_Idle/Idle (16).png" id="18_cevkg"]
+[ext_resource type="Texture2D" uid="uid://tpr7mop2bo78" path="res://assets/textures/player/Santa_Running/Run (1).png" id="20_t0fot"]
+[ext_resource type="Texture2D" uid="uid://2o7h8dogn87g" path="res://assets/textures/player/Santa_Running/Run (2).png" id="21_ttuo5"]
+[ext_resource type="Texture2D" uid="uid://b3p6ihbsrsu02" path="res://assets/textures/player/Santa_Running/Run (3).png" id="22_1u8vj"]
+[ext_resource type="Texture2D" uid="uid://c6c6kpc8y5lxv" path="res://assets/textures/player/Santa_Running/Run (4).png" id="23_e8dwn"]
+[ext_resource type="Texture2D" uid="uid://dr5s0agnfvg47" path="res://assets/textures/player/Santa_Running/Run (5).png" id="24_4uo4g"]
+[ext_resource type="Texture2D" uid="uid://lp5molgba67l" path="res://assets/textures/player/Santa_Running/Run (6).png" id="25_cevkg"]
+[ext_resource type="Texture2D" uid="uid://cnb26a3ux2a4j" path="res://assets/textures/player/Santa_Running/Run (7).png" id="26_2wf7q"]
+[ext_resource type="Texture2D" uid="uid://d0pry3cljjk6k" path="res://assets/textures/player/Santa_Running/Run (8).png" id="27_7owv5"]
+[ext_resource type="Texture2D" uid="uid://ccace5ummqk5g" path="res://assets/textures/player/Santa_Running/Run (9).png" id="28_egtow"]
+[ext_resource type="Texture2D" uid="uid://5xxx6wy11s10" path="res://assets/textures/player/Santa_Running/Run (10).png" id="29_3khfh"]
+[ext_resource type="Texture2D" uid="uid://522l853kb6q0" path="res://assets/textures/player/Santa_Running/Run (11).png" id="30_raru2"]
+[ext_resource type="Texture2D" uid="uid://ybss63v4pln7" path="res://assets/textures/player/Slide (11).png" id="31_ttuo5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y5506"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8tvpq")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_3w6mt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_h0p5d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_qbnua")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_f7evs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_qqgiq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_4oeue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_r6i8p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ejgbb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_jbbr3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_aniul")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_t0fot")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_ttuo5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_1u8vj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_e8dwn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_4uo4g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_cevkg")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_8tvpq")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_t0fot")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_ttuo5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_1u8vj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_e8dwn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_4uo4g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_cevkg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_2wf7q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_7owv5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_egtow")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_3khfh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_raru2")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("31_ttuo5")
+}],
+"loop": 1,
+"name": &"slide",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cotae"]
+size = Vector2(81, 89)
+
+[node name="player_santa" type="CharacterBody2D" unique_id=969954667 groups=["player"]]
+collision_layer = 2
+collision_mask = 45
+floor_snap_length = 6.0
+script = ExtResource("1_8tvpq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2087393759]
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_y5506")
+animation = &"slide"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1558678720]
+position = Vector2(-2.5, -6.5)
+shape = SubResource("RectangleShape2D_cotae")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1790702754]
+limit_bottom = 257
