@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byix84nuchct2"
-path="res://.godot/imported/strumpf.webp-e3faffce13ccd1f8be27701a3f94c544.ctex"
+uid="uid://ne1fg183816p"
+path="res://.godot/imported/santa_office.png-bf5b113cfb6af804ec8386b3779a96a9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/xmas/Sicherung vor scale/strumpf.webp"
-dest_files=["res://.godot/imported/strumpf.webp-e3faffce13ccd1f8be27701a3f94c544.ctex"]
+source_file="res://assets/textures/xmas/workshop/santa_office.png"
+dest_files=["res://.godot/imported/santa_office.png-bf5b113cfb6af804ec8386b3779a96a9.ctex"]
 
 [params]
 

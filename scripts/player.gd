@@ -15,6 +15,13 @@ var slippery_zone = false
 const SLOPE_SLIDE_SPEED := 500.0
 const SLOPE_SLIDE_ACCELERATION := 300.0
 
+var slope_slide_speed: float = SLOPE_SLIDE_SPEED
+var slope_slide_acceleration: float = SLOPE_SLIDE_ACCELERATION
+var slippery_areas: Dictionary = {}
+var allow_uphill_movement: bool = false
+var uphill_speed_factor: float = 0.5
+var is_sliding: bool = false
+
 # mobile Steuerung:
 var movement_touch_index = -1
 var movement_touch_start_position = Vector2.ZERO
@@ -81,6 +88,8 @@ func _physics_process(delta):
 	if direction != 0:
 		animated_sprite.flip_h = direction < 0
 
+	is_sliding = false
+
 	# Winterlevel – bestehende Eis-Logik bleibt separat
 	if slippery_level:
 		if direction != 0:
@@ -102,11 +111,15 @@ func _physics_process(delta):
 			var slope_direction := get_floor_normal().x
 
 			if abs(slope_direction) > 0.05:
-				velocity.x = move_toward(
-					velocity.x,
-					slope_direction * SLOPE_SLIDE_SPEED,
-					SLOPE_SLIDE_ACCELERATION * delta
-				)
+				if allow_uphill_movement and direction * slope_direction < 0.0:
+					velocity.x = direction * speed * uphill_speed_factor
+				else:
+					is_sliding = true
+					velocity.x = move_toward(
+						velocity.x,
+						slope_direction * slope_slide_speed,
+						slope_slide_acceleration * delta
+					)
 			else:
 				velocity.x = direction * speed
 		else:
@@ -119,6 +132,38 @@ func _physics_process(delta):
 	move_and_slide()
 	update_animations(direction)
 	
+func enter_slippery_area(area: Area2D, slide_speed: float, slide_acceleration: float, allow_uphill: bool = false, uphill_factor: float = 0.5):
+	slippery_areas[area] = {
+		"slide_speed": slide_speed,
+		"slide_acceleration": slide_acceleration,
+		"allow_uphill": allow_uphill,
+		"uphill_factor": uphill_factor
+	}
+	_update_slippery_zone()
+
+
+func exit_slippery_area(area: Area2D):
+	slippery_areas.erase(area)
+	_update_slippery_zone()
+
+
+func _update_slippery_zone():
+	slippery_zone = not slippery_areas.is_empty()
+
+	if slippery_zone:
+		# Bei überlappenden Zonen gilt die zuletzt betretene Zone.
+		var settings: Dictionary = slippery_areas.values().back()
+		slope_slide_speed = settings["slide_speed"]
+		slope_slide_acceleration = settings["slide_acceleration"]
+		allow_uphill_movement = settings["allow_uphill"]
+		uphill_speed_factor = settings["uphill_factor"]
+	else:
+		slope_slide_speed = SLOPE_SLIDE_SPEED
+		slope_slide_acceleration = SLOPE_SLIDE_ACCELERATION
+		allow_uphill_movement = false
+		uphill_speed_factor = 0.5
+
+
 func jump(force):
 	if jump_sound_enabled:
 		AudioPlayerWorld.play_sfx("jump")
@@ -127,8 +172,14 @@ func jump(force):
 	
 func update_animations(direction):
 	if is_on_floor():
-		if slippery_zone \
+		if is_sliding and slippery_zone \
+		and abs(get_floor_normal().x) > 0.05 \
 		and animated_sprite.sprite_frames.has_animation("slide"):
+			var slide_direction := get_real_velocity().x
+
+			if abs(slide_direction) > 1.0:
+				animated_sprite.flip_h = slide_direction < 0
+
 			animated_sprite.play("slide")
 
 		elif direction == 0:
@@ -142,8 +193,8 @@ func update_animations(direction):
 			animated_sprite.play("jump")
 		else:
 			animated_sprite.play("fall")
-		
-	
+
+
 func _input(event):
 	if active == false:
 		return

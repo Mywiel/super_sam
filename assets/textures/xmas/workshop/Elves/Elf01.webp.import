@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brawb136vd2hd"
-path="res://.godot/imported/snowman.png-04800a7b8e23f7ae5ce1ab38f2de802c.ctex"
+uid="uid://b7j3ub0linujh"
+path="res://.godot/imported/Elf01.webp-7536f786ba862e78a34f534a0e25740b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/xmas/Sicherung vor scale/snowman.png"
-dest_files=["res://.godot/imported/snowman.png-04800a7b8e23f7ae5ce1ab38f2de802c.ctex"]
+source_file="res://assets/textures/xmas/workshop/Elves/Elf01.webp"
+dest_files=["res://.godot/imported/Elf01.webp-7536f786ba862e78a34f534a0e25740b.ctex"]
 
 [params]
 

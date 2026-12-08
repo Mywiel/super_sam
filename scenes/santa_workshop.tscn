@@ -1,0 +1,364 @@
+[gd_scene format=3 uid="uid://dhqcwx7j6dxet"]
+
+[ext_resource type="Texture2D" uid="uid://comvcjko0any6" path="res://assets/textures/xmas/workshop/workshop_window.png" id="1_y3tut"]
+[ext_resource type="Texture2D" uid="uid://g3cwr1flxklj" path="res://assets/textures/xmas/workshop/night_window.png" id="2_ur6ha"]
+[ext_resource type="Texture2D" uid="uid://ne1fg183816p" path="res://assets/textures/xmas/workshop/santa_office.png" id="3_gr57v"]
+[ext_resource type="Texture2D" uid="uid://b7j3ub0linujh" path="res://assets/textures/xmas/workshop/Elves/Elf01.webp" id="4_gr57v"]
+[ext_resource type="PackedScene" uid="uid://dwxmocwmk71k0" path="res://scenes/player_santa.tscn" id="4_ur6ha"]
+[ext_resource type="Script" uid="uid://bb3fe70alubpk" path="res://scripts/elf_01.gd" id="5_iav32"]
+[ext_resource type="Texture2D" uid="uid://bby50bdgjwoy0" path="res://assets/textures/xmas/workshop/Elves/Elf02.webp" id="6_lxayk"]
+[ext_resource type="Texture2D" uid="uid://dba1thmeeov35" path="res://assets/textures/xmas/workshop/Elves/Elf03.webp" id="7_kq6ya"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iav32"]
+atlas = ExtResource("4_gr57v")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxayk"]
+atlas = ExtResource("4_gr57v")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq6ya"]
+atlas = ExtResource("4_gr57v")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b57jc"]
+atlas = ExtResource("4_gr57v")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pcgq"]
+atlas = ExtResource("4_gr57v")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eubhw"]
+atlas = ExtResource("4_gr57v")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ur6ha"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iav32")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lxayk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq6ya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b57jc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pcgq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eubhw")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 12.0
+}]
+
+[sub_resource type="Animation" id="Animation_lxayk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Elf01:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-293.3333, -100)]
+}
+
+[sub_resource type="Animation" id="Animation_kq6ya"]
+resource_name = "elf01_run"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Elf01:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-439.99994, -93.33333), Vector2(153.33333, -86.666664)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b57jc"]
+_data = {
+&"RESET": SubResource("Animation_lxayk"),
+&"elf01_run": SubResource("Animation_kq6ya")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ja6um"]
+atlas = ExtResource("6_lxayk")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vhmt"]
+atlas = ExtResource("6_lxayk")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63ice"]
+atlas = ExtResource("6_lxayk")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wp0uc"]
+atlas = ExtResource("6_lxayk")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dl1b5"]
+atlas = ExtResource("6_lxayk")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8nbk"]
+atlas = ExtResource("6_lxayk")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y5506"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ja6um")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vhmt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_63ice")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wp0uc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dl1b5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8nbk")
+}],
+"loop": 1,
+"name": &"falling",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_rmibt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Elf02:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(140, -100)]
+}
+
+[sub_resource type="Animation" id="Animation_cutut"]
+resource_name = "falling"
+length = 2.5000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Elf02:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(210, -100), Vector2(-500, -100)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1yq52"]
+_data = {
+&"RESET": SubResource("Animation_rmibt"),
+&"falling": SubResource("Animation_cutut")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmibt"]
+atlas = ExtResource("7_kq6ya")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cutut"]
+atlas = ExtResource("7_kq6ya")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1yq52"]
+atlas = ExtResource("7_kq6ya")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ccuap"]
+atlas = ExtResource("7_kq6ya")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eapux"]
+atlas = ExtResource("7_kq6ya")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0haxu"]
+atlas = ExtResource("7_kq6ya")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lxayk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rmibt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cutut")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1yq52")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ccuap")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eapux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0haxu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="Animation" id="Animation_i67f3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Elf03:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-500, -100)]
+}
+
+[sub_resource type="Animation" id="Animation_tsqvr"]
+resource_name = "balancing"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Elf03:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-500, -120), Vector2(200, -120)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lt5es"]
+_data = {
+&"RESET": SubResource("Animation_i67f3"),
+&"balancing": SubResource("Animation_tsqvr")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y5506"]
+size = Vector2(250, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cotae"]
+size = Vector2(2, 128)
+
+[node name="santa_workshop" type="Node2D" unique_id=210421595]
+
+[node name="RoomArt" type="Node2D" parent="." unique_id=40308455]
+scale = Vector2(0.15, 0.15)
+
+[node name="WorkshopView" type="Sprite2D" parent="RoomArt" unique_id=911306150]
+z_index = -3
+texture = ExtResource("1_y3tut")
+
+[node name="NightView" type="Sprite2D" parent="RoomArt" unique_id=1121319161]
+z_index = -3
+texture = ExtResource("2_ur6ha")
+
+[node name="OfficeBackground" type="Sprite2D" parent="RoomArt" unique_id=1580016701]
+z_index = -1
+texture = ExtResource("3_gr57v")
+
+[node name="WindowAnimations" type="Node2D" parent="RoomArt" unique_id=1874343674]
+z_index = -2
+
+[node name="Elves" type="Node2D" parent="RoomArt/WindowAnimations" unique_id=144962435]
+
+[node name="Elf01" type="AnimatedSprite2D" parent="RoomArt/WindowAnimations/Elves" unique_id=1666634248]
+position = Vector2(-293.3333, -100)
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_ur6ha")
+animation = &"run"
+autoplay = "run"
+frame_progress = 0.07756402
+script = ExtResource("5_iav32")
+
+[node name="AnimationPlayer01" type="AnimationPlayer" parent="RoomArt/WindowAnimations/Elves" unique_id=1218102430]
+libraries/ = SubResource("AnimationLibrary_b57jc")
+autoplay = &"elf01_run"
+
+[node name="Elf02" type="AnimatedSprite2D" parent="RoomArt/WindowAnimations/Elves" unique_id=1493994607]
+position = Vector2(140, -100)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_y5506")
+animation = &"falling"
+autoplay = "falling"
+frame = 2
+frame_progress = 0.20878112
+flip_h = true
+
+[node name="AnimationPlayer02" type="AnimationPlayer" parent="RoomArt/WindowAnimations/Elves" unique_id=2012911038]
+libraries/ = SubResource("AnimationLibrary_1yq52")
+autoplay = &"falling"
+
+[node name="Elf03" type="AnimatedSprite2D" parent="RoomArt/WindowAnimations/Elves" unique_id=936350603]
+position = Vector2(-500, -100)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_lxayk")
+autoplay = "default"
+frame = 2
+frame_progress = 0.392281
+
+[node name="AnimationPlayer03" type="AnimationPlayer" parent="RoomArt/WindowAnimations/Elves" unique_id=217388569]
+libraries/ = SubResource("AnimationLibrary_lt5es")
+autoplay = &"balancing"
+speed_scale = 0.6
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1335494972]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=950344261]
+
+[node name="CollisionShape2D_floor" type="CollisionShape2D" parent="Floor" unique_id=118507042]
+position = Vector2(0, 52.5)
+shape = SubResource("RectangleShape2D_y5506")
+
+[node name="CollisionShape2D2_leftwall" type="CollisionShape2D" parent="Floor" unique_id=671282416]
+position = Vector2(-125, -7)
+shape = SubResource("RectangleShape2D_cotae")
+
+[node name="CollisionShape2D2_rightwall" type="CollisionShape2D" parent="Floor" unique_id=1696864256]
+position = Vector2(125, -7)
+shape = SubResource("RectangleShape2D_cotae")
+
+[node name="player_santa" parent="." unique_id=969954667 instance=ExtResource("4_ur6ha")]
+position = Vector2(-95, 14)
+scale = Vector2(0.35, 0.35)
+
+[node name="Camera2D" parent="player_santa" index="2" unique_id=1790702754]
+enabled = false
+
+[editable path="player_santa"]

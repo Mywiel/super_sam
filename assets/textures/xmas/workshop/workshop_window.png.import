@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jch3enyvwpml"
-path="res://.godot/imported/gift 1 200%.png-671177449f9b9b22d1cda724ff2fd652.ctex"
+uid="uid://comvcjko0any6"
+path="res://.godot/imported/workshop_window.png-52cbba6724cc9792fd3e02879f430122.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/xmas/Sicherung vor scale/gift 1 200%.png"
-dest_files=["res://.godot/imported/gift 1 200%.png-671177449f9b9b22d1cda724ff2fd652.ctex"]
+source_file="res://assets/textures/xmas/workshop/workshop_window.png"
+dest_files=["res://.godot/imported/workshop_window.png-52cbba6724cc9792fd3e02879f430122.ctex"]
 
 [params]
 

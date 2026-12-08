@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://c4khs0apdst65"]
 
 [ext_resource type="Script" uid="uid://d2o7xd8n3xi0q" path="res://scripts/coin.gd" id="1_j6vao"]
-[ext_resource type="Texture2D" uid="uid://e8shiltrrxes" path="res://assets/textures/other/coin_Sheet.png" id="2_ef0hr"]
+[ext_resource type="Texture2D" uid="uid://gan6xj6dekj7" path="res://assets/textures/xmas/star_sheet.webp" id="2_j6vao"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y5506"]
-radius = 7.0
+radius = 8.062258
 
 [sub_resource type="Animation" id="Animation_11l1o"]
 length = 0.001
@@ -53,10 +53,13 @@ collision_layer = 32
 collision_mask = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=396439316]
-texture = ExtResource("2_ef0hr")
+z_index = -5
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_j6vao")
 hframes = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2089151593]
+position = Vector2(1, 0)
 shape = SubResource("CircleShape2D_y5506")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1026767360]

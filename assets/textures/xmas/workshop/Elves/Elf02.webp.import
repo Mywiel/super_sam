@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5xpbvetbn12"
-path="res://.godot/imported/Pixel-Art Weihnachtskranz mit roter Schleife.webp-cc5fc31a0341c2d57209dab1c76aef5f.ctex"
+uid="uid://bby50bdgjwoy0"
+path="res://.godot/imported/Elf02.webp-7c565656285a34c38589328dfac336cd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/xmas/Sicherung vor scale/Pixel-Art Weihnachtskranz mit roter Schleife.webp"
-dest_files=["res://.godot/imported/Pixel-Art Weihnachtskranz mit roter Schleife.webp-cc5fc31a0341c2d57209dab1c76aef5f.ctex"]
+source_file="res://assets/textures/xmas/workshop/Elves/Elf02.webp"
+dest_files=["res://.godot/imported/Elf02.webp-7c565656285a34c38589328dfac336cd.ctex"]
 
 [params]
 

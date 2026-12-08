@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cl85g4ydfv5q3"
-path="res://.godot/imported/Baum.webp-ed9ae6b6ce84c3a5ba33513692534bba.ctex"
+uid="uid://dba1thmeeov35"
+path="res://.godot/imported/Elf03.webp-e1e481a7deb940a015911a4786381a87.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/xmas/Sicherung vor scale/Baum.webp"
-dest_files=["res://.godot/imported/Baum.webp-ed9ae6b6ce84c3a5ba33513692534bba.ctex"]
+source_file="res://assets/textures/xmas/workshop/Elves/Elf03.webp"
+dest_files=["res://.godot/imported/Elf03.webp-e1e481a7deb940a015911a4786381a87.ctex"]
 
 [params]
 

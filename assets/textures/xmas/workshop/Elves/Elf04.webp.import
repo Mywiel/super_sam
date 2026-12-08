@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cb7ifxc3wum3"
-path="res://.godot/imported/kette.webp-db7bd6839fcd1402443388b79205adb3.ctex"
+uid="uid://d3chgmiwft60q"
+path="res://.godot/imported/Elf04.webp-f8059693ded3b3c6c7b86153f3e1bf01.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/xmas/Sicherung vor scale/kette.webp"
-dest_files=["res://.godot/imported/kette.webp-db7bd6839fcd1402443388b79205adb3.ctex"]
+source_file="res://assets/textures/xmas/workshop/Elves/Elf04.webp"
+dest_files=["res://.godot/imported/Elf04.webp-f8059693ded3b3c6c7b86153f3e1bf01.ctex"]
 
 [params]
 
