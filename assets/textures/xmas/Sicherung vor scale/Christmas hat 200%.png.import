@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5uvsc12556ni"
-path="res://.godot/imported/bricks.webp-fd2778f159fee518d3545af7cac5cd28.ctex"
+uid="uid://cre2dr0bmq5uk"
+path="res://.godot/imported/Christmas hat 200%.png-8c1cde12f7311be0809a9766c97b3751.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/xmas/bricks.webp"
-dest_files=["res://.godot/imported/bricks.webp-fd2778f159fee518d3545af7cac5cd28.ctex"]
+source_file="res://assets/textures/xmas/Sicherung vor scale/Christmas hat 200%.png"
+dest_files=["res://.godot/imported/Christmas hat 200%.png-8c1cde12f7311be0809a9766c97b3751.ctex"]
 
 [params]
 
