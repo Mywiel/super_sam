@@ -5,9 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://ne1fg183816p" path="res://assets/textures/xmas/workshop/santa_office.png" id="3_gr57v"]
 [ext_resource type="Texture2D" uid="uid://b7j3ub0linujh" path="res://assets/textures/xmas/workshop/Elves/Elf01.webp" id="4_gr57v"]
 [ext_resource type="PackedScene" uid="uid://dwxmocwmk71k0" path="res://scenes/player_santa.tscn" id="4_ur6ha"]
-[ext_resource type="Script" uid="uid://bb3fe70alubpk" path="res://scripts/elf_01.gd" id="5_iav32"]
 [ext_resource type="Texture2D" uid="uid://bby50bdgjwoy0" path="res://assets/textures/xmas/workshop/Elves/Elf02.webp" id="6_lxayk"]
 [ext_resource type="Texture2D" uid="uid://dba1thmeeov35" path="res://assets/textures/xmas/workshop/Elves/Elf03.webp" id="7_kq6ya"]
+[ext_resource type="Texture2D" uid="uid://d3chgmiwft60q" path="res://assets/textures/xmas/workshop/Elves/Elf04.webp" id="8_b57jc"]
+[ext_resource type="Script" uid="uid://c713rh16w0pry" path="res://scripts/elves.gd" id="9_elves"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iav32"]
 atlas = ExtResource("4_gr57v")
@@ -132,7 +133,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_63ice")
 }, {
-"duration": 1.0,
+"duration": 0.72,
 "texture": SubResource("AtlasTexture_wp0uc")
 }, {
 "duration": 1.0,
@@ -140,10 +141,16 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_f8nbk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ja6um")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8nbk")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"falling",
-"speed": 5.0
+"speed": 2.4
 }]
 
 [sub_resource type="Animation" id="Animation_rmibt"]
@@ -163,7 +170,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_cutut"]
 resource_name = "falling"
-length = 2.5000000000000004
+length = 3.216666666666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -171,10 +178,10 @@ tracks/0/path = NodePath("Elf02:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 2.5),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 1.25, 1.9666667, 3.2166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(210, -100), Vector2(-500, -100)]
+"values": [Vector2(210, -100), Vector2(-145, -100), Vector2(-145, -100), Vector2(-500, -100)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1yq52"]
@@ -270,6 +277,93 @@ _data = {
 &"balancing": SubResource("Animation_tsqvr")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_i67f3"]
+atlas = ExtResource("8_b57jc")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsqvr"]
+atlas = ExtResource("8_b57jc")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lt5es"]
+atlas = ExtResource("8_b57jc")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fo2lv"]
+atlas = ExtResource("8_b57jc")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qsci"]
+atlas = ExtResource("8_b57jc")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrx8k"]
+atlas = ExtResource("8_b57jc")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cotae"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i67f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsqvr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lt5es")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fo2lv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qsci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrx8k")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_i2jhg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Elf04:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-560, -150)]
+}
+
+[sub_resource type="Animation" id="Animation_bh7hx"]
+resource_name = "carry"
+length = 2.5000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Elf04:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-560, -120), Vector2(313.333, -120)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m3k43"]
+_data = {
+&"RESET": SubResource("Animation_i2jhg"),
+&"carry": SubResource("Animation_bh7hx")
+}
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y5506"]
 size = Vector2(250, 9)
 
@@ -297,48 +391,54 @@ texture = ExtResource("3_gr57v")
 z_index = -2
 
 [node name="Elves" type="Node2D" parent="RoomArt/WindowAnimations" unique_id=144962435]
+script = ExtResource("9_elves")
 
 [node name="Elf01" type="AnimatedSprite2D" parent="RoomArt/WindowAnimations/Elves" unique_id=1666634248]
 position = Vector2(-293.3333, -100)
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_ur6ha")
 animation = &"run"
-autoplay = "run"
 frame_progress = 0.07756402
-script = ExtResource("5_iav32")
 
 [node name="AnimationPlayer01" type="AnimationPlayer" parent="RoomArt/WindowAnimations/Elves" unique_id=1218102430]
 libraries/ = SubResource("AnimationLibrary_b57jc")
-autoplay = &"elf01_run"
 
 [node name="Elf02" type="AnimatedSprite2D" parent="RoomArt/WindowAnimations/Elves" unique_id=1493994607]
 position = Vector2(140, -100)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_y5506")
 animation = &"falling"
-autoplay = "falling"
 frame = 2
 frame_progress = 0.20878112
 flip_h = true
 
 [node name="AnimationPlayer02" type="AnimationPlayer" parent="RoomArt/WindowAnimations/Elves" unique_id=2012911038]
 libraries/ = SubResource("AnimationLibrary_1yq52")
-autoplay = &"falling"
 
 [node name="Elf03" type="AnimatedSprite2D" parent="RoomArt/WindowAnimations/Elves" unique_id=936350603]
 position = Vector2(-500, -100)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_lxayk")
-autoplay = "default"
 frame = 2
 frame_progress = 0.392281
 
 [node name="AnimationPlayer03" type="AnimationPlayer" parent="RoomArt/WindowAnimations/Elves" unique_id=217388569]
 libraries/ = SubResource("AnimationLibrary_lt5es")
-autoplay = &"balancing"
 speed_scale = 0.6
 
+[node name="Elf04" type="AnimatedSprite2D" parent="RoomArt/WindowAnimations/Elves" unique_id=693829975]
+position = Vector2(-560, -150)
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_cotae")
+frame = 5
+frame_progress = 0.16371718
+
+[node name="AnimationPlayer04" type="AnimationPlayer" parent="RoomArt/WindowAnimations/Elves" unique_id=1210450014]
+libraries/ = SubResource("AnimationLibrary_m3k43")
+speed_scale = 0.7
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1335494972]
+zoom = Vector2(1.9, 1.9)
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=950344261]
 
