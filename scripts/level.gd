@@ -25,6 +25,7 @@ var time_left: int = 0
 var win = false
 var coin_count: int = 0
 var level_elapsed_seconds: float = 0.0
+var workshop_active: bool = false
 
 func get_current_spawn_position():
 	if test_mode:
@@ -71,7 +72,7 @@ func _ready():
 	
 	
 func _process(delta):
-	if not get_tree().paused and not win:
+	if not get_tree().paused and not win and not workshop_active:
 		level_elapsed_seconds += delta
 	if Input.is_action_just_pressed("quit"):
 		get_tree().quit()

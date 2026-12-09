@@ -19,8 +19,9 @@ func start_warp(player: Player):
 	player.active = false
 	player.velocity = Vector2.ZERO
 	player.set_physics_process(false)
-
 	var sprite = player.animated_sprite
+	var original_sprite_position = sprite.position
+	
 	sprite.play("idle")
 	$WarpSound.play()
 
@@ -43,5 +44,6 @@ func start_warp(player: Player):
 
 	await tween.finished
 	$HoHoHoSound.play()
+	get_parent().enter_workshop(player, original_sprite_position)
 	print("WARP ANIMATION FINISHED!")
 	

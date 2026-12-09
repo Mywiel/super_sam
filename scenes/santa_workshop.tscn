@@ -759,6 +759,7 @@ script = ExtResource("13_wp0uc")
 opacity = 0.75
 
 [node name="present" type="AnimatedSprite2D" parent="RoomArt" unique_id=931149603]
+z_index = -1
 position = Vector2(-320, 146.66669)
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_u4jxn")

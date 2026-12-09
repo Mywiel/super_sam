@@ -1,7 +1,7 @@
 extends Area2D
 
 @onready var sprite: AnimatedSprite2D = get_parent()
-
+signal collected(value:int)
 var opened: bool = false
 
 func _input_event(_viewport, event, _shape_idx):
@@ -26,6 +26,7 @@ func open_gift():
 	await sprite.animation_finished
 
 	$"../BonusStars".show()
+	collected.emit(3)
 
 	for i in 3:
 		$"../BonusSound".play()
