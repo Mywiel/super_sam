@@ -9,6 +9,22 @@
 [ext_resource type="Texture2D" uid="uid://dba1thmeeov35" path="res://assets/textures/xmas/workshop/Elves/Elf03.webp" id="7_kq6ya"]
 [ext_resource type="Texture2D" uid="uid://d3chgmiwft60q" path="res://assets/textures/xmas/workshop/Elves/Elf04.webp" id="8_b57jc"]
 [ext_resource type="Script" uid="uid://c713rh16w0pry" path="res://scripts/elves.gd" id="9_elves"]
+[ext_resource type="Texture2D" uid="uid://bc1q8v35ym14a" path="res://assets/textures/xmas/workshop/rudolph_workshop_idle.png" id="9_eubhw"]
+[ext_resource type="Script" uid="uid://tk2fel5nhige" path="res://scripts/rudolph.gd" id="9_ja6um"]
+[ext_resource type="Texture2D" uid="uid://d0w8y2lcbmv1j" path="res://assets/textures/xmas/workshop/rudolph_workshop_peek.png" id="10_ja6um"]
+[ext_resource type="Script" uid="uid://uclvqvbi6n5e" path="res://scripts/fire_fx.gd" id="12_3vhmt"]
+[ext_resource type="AudioStream" uid="uid://duarunn0u8vbt" path="res://assets/audio/xmas_bell.mp3" id="12_dl1b5"]
+[ext_resource type="Script" uid="uid://210yjqk83egm" path="res://scripts/tea_steam.gd" id="13_wp0uc"]
+[ext_resource type="AudioStream" uid="uid://5421yy0h43or" path="res://assets/audio/fireplace.wav" id="14_63ice"]
+[ext_resource type="Script" uid="uid://bog6k8tjntgdy" path="res://scripts/magic_sparks.gd" id="14_eapux"]
+[ext_resource type="Texture2D" uid="uid://gbigmfdye6xc" path="res://assets/textures/xmas/workshop/Magisches Weihnachtsgeschenk – Öffnungsanimation.webp" id="15_f8nbk"]
+[ext_resource type="Script" uid="uid://dpaxl0lif0q8o" path="res://scripts/gift_area.gd" id="16_rmibt"]
+[ext_resource type="AudioStream" uid="uid://bjspw3uroubhg" path="res://assets/audio/Ascending Mystery 2.wav" id="17_cutut"]
+[ext_resource type="PackedScene" uid="uid://c4khs0apdst65" path="res://scenes/star.tscn" id="18_1yq52"]
+[ext_resource type="AudioStream" uid="uid://b3uvrxt7evv7j" path="res://assets/audio/coin_sam.wav" id="20_tsqvr"]
+[ext_resource type="PackedScene" uid="uid://bng0vu8vsaaf" path="res://scenes/workshop_hud.tscn" id="21_ccuap"]
+[ext_resource type="Script" uid="uid://dhwtgavcp836u" path="res://scripts/fireplace_exit.gd" id="23_0haxu"]
+[ext_resource type="FontFile" uid="uid://choyo6bck2lge" path="res://assets/fonts/Kenney Pixel Square.ttf" id="23_i67f3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iav32"]
 atlas = ExtResource("4_gr57v")
@@ -364,11 +380,253 @@ _data = {
 &"carry": SubResource("Animation_bh7hx")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2jhg"]
+atlas = ExtResource("9_eubhw")
+region = Rect2(0, 0, 152, 152)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bh7hx"]
+atlas = ExtResource("9_eubhw")
+region = Rect2(152, 0, 152, 152)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3k43"]
+atlas = ExtResource("9_eubhw")
+region = Rect2(304, 0, 152, 152)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8tax"]
+atlas = ExtResource("9_eubhw")
+region = Rect2(456, 0, 152, 152)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21n3w"]
+atlas = ExtResource("10_ja6um")
+region = Rect2(0, 0, 152, 152)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s58ti"]
+atlas = ExtResource("10_ja6um")
+region = Rect2(152, 0, 152, 152)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b6fou"]
+atlas = ExtResource("10_ja6um")
+region = Rect2(304, 0, 152, 152)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xni5o"]
+atlas = ExtResource("10_ja6um")
+region = Rect2(456, 0, 152, 152)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ix318"]
+atlas = ExtResource("10_ja6um")
+region = Rect2(0, 152, 152, 152)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hkro"]
+atlas = ExtResource("10_ja6um")
+region = Rect2(152, 152, 152, 152)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jjpm"]
+atlas = ExtResource("10_ja6um")
+region = Rect2(304, 152, 152, 152)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvnis"]
+atlas = ExtResource("10_ja6um")
+region = Rect2(456, 152, 152, 152)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_83omd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2jhg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bh7hx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3k43")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u8tax")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21n3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s58ti")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b6fou")
+}, {
+"duration": 20.0,
+"texture": SubResource("AtlasTexture_xni5o")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_ix318")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_2hkro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2jjpm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvnis")
+}],
+"loop": 0,
+"name": &"peek",
+"speed": 8.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_wp0uc"]
+offsets = PackedFloat32Array(0, 0.5637066, 0.77220076, 0.992278, 1)
+colors = PackedColorArray(1, 0.95686275, 0.6901961, 1, 0.7647059, 0.627451, 0.039215688, 0.91764706, 0.94761604, 0.5604807, 0.19452481, 0.036816612, 1, 0.5411765, 0.23921569, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_63ice"]
+gradient = SubResource("Gradient_wp0uc")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_y5506"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(18, 5, 1)
+direction = Vector3(0, -0.5, 0)
+spread = 25.0
+initial_velocity_min = 18.0
+initial_velocity_max = 35.0
+gravity = Vector3(0, -20, 0)
+damping_min = 2.0
+damping_max = 4.0
+scale_min = 0.08
+scale_max = 2.0
+color = Color(1, 0.8, 0.4, 1)
+color_ramp = SubResource("GradientTexture1D_63ice")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qhu4"]
+atlas = ExtResource("15_f8nbk")
+region = Rect2(0, 0, 221, 222)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6d2t"]
+atlas = ExtResource("15_f8nbk")
+region = Rect2(221, 0, 221, 222)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1465"]
+atlas = ExtResource("15_f8nbk")
+region = Rect2(442, 0, 221, 222)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqe52"]
+atlas = ExtResource("15_f8nbk")
+region = Rect2(663, 0, 221, 222)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_km5yi"]
+atlas = ExtResource("15_f8nbk")
+region = Rect2(0, 222, 221, 222)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aiebj"]
+atlas = ExtResource("15_f8nbk")
+region = Rect2(221, 222, 221, 222)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1ilp"]
+atlas = ExtResource("15_f8nbk")
+region = Rect2(442, 222, 221, 222)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5sgnc"]
+atlas = ExtResource("15_f8nbk")
+region = Rect2(663, 222, 221, 222)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u4jxn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qhu4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6d2t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1465")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqe52")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_km5yi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aiebj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1ilp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5sgnc")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u4jxn"]
+size = Vector2(148.14813, 133.33331)
+
+[sub_resource type="Animation" id="Animation_11l1o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area2D/Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_d14el"]
+resource_name = "coin_spin"
+loop_mode = 1
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area2D/Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.3, 0.40000004, 0.5, 0.6, 0.70000005, 0.8000001, 0.90000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ccuap"]
+_data = {
+&"RESET": SubResource("Animation_11l1o"),
+&"coin_spin": SubResource("Animation_d14el")
+}
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y5506"]
 size = Vector2(250, 9)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cotae"]
 size = Vector2(2, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_83omd"]
+size = Vector2(100.68919, 7.2740746)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tsqvr"]
+bg_color = Color(0.14117648, 0.5058824, 0.050980393, 0.88235295)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e4tdo"]
+size = Vector2(23, 16)
 
 [node name="santa_workshop" type="Node2D" unique_id=210421595]
 
@@ -437,6 +695,124 @@ frame_progress = 0.16371718
 libraries/ = SubResource("AnimationLibrary_m3k43")
 speed_scale = 0.7
 
+[node name="Rudolph" type="Node2D" parent="RoomArt/WindowAnimations" unique_id=885428354]
+position = Vector2(673.333, -115)
+scale = Vector2(1.3, 1.3)
+script = ExtResource("9_ja6um")
+sway_angle = 4.0
+bob_height = 1.0
+cycle_duration = 5.0
+first_peek_delay = 3.0
+min_peek_pause = 4.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RoomArt/WindowAnimations/Rudolph" unique_id=937764226]
+position = Vector2(0.00023460388, -24.358974)
+scale = Vector2(1.25, 1.25)
+sprite_frames = SubResource("SpriteFrames_83omd")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.12054381
+
+[node name="JingleSound" type="AudioStreamPlayer" parent="RoomArt/WindowAnimations/Rudolph" unique_id=1818772232]
+stream = ExtResource("12_dl1b5")
+volume_db = -5.0
+
+[node name="FireFX" type="Node2D" parent="RoomArt" unique_id=531386305]
+script = ExtResource("12_3vhmt")
+flicker_strength = 2.5
+
+[node name="FireGlowInner" type="Polygon2D" parent="RoomArt/FireFX" unique_id=1859837624]
+position = Vector2(733.3333, 140)
+scale = Vector2(0.8703698, 0.90909094)
+color = Color(1, 0.6039216, 0.18039216, 0.13725491)
+antialiased = true
+polygon = PackedVector2Array(-18, 18, -10, -8, 0, -29.333336, 10, -8, 18, 18, 0, 14.6666565)
+
+[node name="FireGlowOuter" type="Polygon2D" parent="RoomArt/FireFX" unique_id=1129259838]
+position = Vector2(736.6666, 133.33331)
+scale = Vector2(1.666668, 1.3636366)
+color = Color(1, 0.6039216, 0.18039216, 0.15686275)
+antialiased = true
+polygon = PackedVector2Array(-18, 18, -13.19252, 2.375763, -10, -8, -2, -29.33332, 10, -8, 18, 18, 0, 24)
+uv = PackedVector2Array(-18, 18, -13.19252, 2.375763, -10, -8, -2, -29.33332, 10, -8, 18, 18, 0, 24)
+
+[node name="FireSparks" type="GPUParticles2D" parent="RoomArt/FireFX" unique_id=499849353]
+position = Vector2(733.3333, 153.33333)
+amount = 15
+lifetime = 1.3
+preprocess = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_y5506")
+
+[node name="MagicSparks" type="Node2D" parent="RoomArt/FireFX" unique_id=379166747]
+visible = false
+position = Vector2(733.3333, 180)
+script = ExtResource("14_eapux")
+sparkle_count = 40
+sparkle_height = 150.0
+sparkle_width = 120.0
+sparkle_speed = 0.4
+
+[node name="TeaSteam" type="Node2D" parent="RoomArt" unique_id=646333650]
+position = Vector2(-6.6666665, 33.333332)
+script = ExtResource("13_wp0uc")
+opacity = 0.75
+
+[node name="present" type="AnimatedSprite2D" parent="RoomArt" unique_id=931149603]
+position = Vector2(-320, 146.66669)
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_u4jxn")
+animation = &"open"
+speed_scale = 0.9
+flip_h = true
+
+[node name="GiftArea" type="Area2D" parent="RoomArt/present" unique_id=643026361]
+collision_mask = 0
+script = ExtResource("16_rmibt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArt/present/GiftArea" unique_id=797999212]
+position = Vector2(0, 22.222229)
+shape = SubResource("RectangleShape2D_u4jxn")
+
+[node name="GiftSound" type="AudioStreamPlayer" parent="RoomArt/present" unique_id=901912481]
+stream = ExtResource("17_cutut")
+volume_db = -10.0
+
+[node name="BonusStars" type="Node2D" parent="RoomArt/present" unique_id=224736196]
+visible = false
+
+[node name="Star" parent="RoomArt/present/BonusStars" unique_id=1468158315 instance=ExtResource("18_1yq52")]
+position = Vector2(-8.888888, -124.44447)
+scale = Vector2(5, 5)
+
+[node name="CollisionShape2D" parent="RoomArt/present/BonusStars/Star/Area2D" parent_id_path=PackedInt32Array(1468158315, 231876213) index="1" unique_id=2089151593]
+disabled = true
+
+[node name="Star2" parent="RoomArt/present/BonusStars" unique_id=1232841852 instance=ExtResource("18_1yq52")]
+position = Vector2(-88.88888, -97.77781)
+scale = Vector2(5, 5)
+
+[node name="CollisionShape2D" parent="RoomArt/present/BonusStars/Star2/Area2D" parent_id_path=PackedInt32Array(1232841852, 231876213) index="1" unique_id=2089151593]
+disabled = true
+
+[node name="AnimationPlayer" parent="RoomArt/present/BonusStars/Star2" index="1" unique_id=1026767360]
+libraries/ = SubResource("AnimationLibrary_ccuap")
+
+[node name="Star3" parent="RoomArt/present/BonusStars" unique_id=1358277859 instance=ExtResource("18_1yq52")]
+position = Vector2(71.11111, -97.77781)
+scale = Vector2(5, 5)
+
+[node name="CollisionShape2D" parent="RoomArt/present/BonusStars/Star3/Area2D" parent_id_path=PackedInt32Array(1358277859, 231876213) index="1" unique_id=2089151593]
+disabled = true
+
+[node name="AnimationPlayer" parent="RoomArt/present/BonusStars/Star3" index="1" unique_id=1026767360]
+libraries/ = SubResource("AnimationLibrary_ccuap")
+
+[node name="BonusSound" type="AudioStreamPlayer" parent="RoomArt/present" unique_id=1068096754]
+stream = ExtResource("20_tsqvr")
+volume_db = -10.0
+max_polyphony = 3
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1335494972]
 zoom = Vector2(1.9, 1.9)
 
@@ -454,11 +830,57 @@ shape = SubResource("RectangleShape2D_cotae")
 position = Vector2(125, -7)
 shape = SubResource("RectangleShape2D_cotae")
 
+[node name="FireplaceFloor" type="CollisionShape2D" parent="Floor" unique_id=1404633164]
+position = Vector2(74.34862, 45.41926)
+rotation = -0.14311703
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_83omd")
+
 [node name="player_santa" parent="." unique_id=969954667 instance=ExtResource("4_ur6ha")]
-position = Vector2(-95, 14)
-scale = Vector2(0.35, 0.35)
+position = Vector2(-77, 15)
+scale = Vector2(0.25, 0.25)
 
 [node name="Camera2D" parent="player_santa" index="2" unique_id=1790702754]
 enabled = false
 
+[node name="AudioStreamPlayerFire" type="AudioStreamPlayer" parent="." unique_id=2081889846]
+stream = ExtResource("14_63ice")
+autoplay = true
+
+[node name="WorkshopHUD" parent="." unique_id=325778528 instance=ExtResource("21_ccuap")]
+layer = 10
+
+[node name="ReturnButton" type="Button" parent="WorkshopHUD" unique_id=853616482]
+visible = false
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -145.0
+offset_top = -15.5
+offset_right = -45.0
+offset_bottom = -0.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9529412, 0.9019608, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0.35155088, 0, 1)
+theme_override_fonts/font = ExtResource("23_i67f3")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_tsqvr")
+text = "RETURN TO ROOF"
+
+[node name="FireplaceExit" type="Area2D" parent="." unique_id=923902275]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("23_0haxu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FireplaceExit" unique_id=664725392]
+position = Vector2(108.5, 19)
+shape = SubResource("RectangleShape2D_e4tdo")
+
+[editable path="RoomArt/present/BonusStars/Star"]
+[editable path="RoomArt/present/BonusStars/Star2"]
+[editable path="RoomArt/present/BonusStars/Star3"]
 [editable path="player_santa"]

@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bng0vu8vsaaf"]
+
+[ext_resource type="FontFile" uid="uid://choyo6bck2lge" path="res://assets/fonts/Kenney Pixel Square.ttf" id="1_font"]
+[ext_resource type="Script" uid="uid://cs8j4tx63045s" path="res://scripts/welcome_label.gd" id="2_yg4nq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_workshop"]
+font = ExtResource("1_font")
+font_color = Color(1, 0.88, 0.63, 1)
+outline_size = 5
+outline_color = Color(0.3, 0.13, 0.055, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ccuap"]
+bg_color = Color(0.14117648, 0.08627451, 0.050980393, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+expand_margin_left = 12.0
+expand_margin_top = 12.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+
+[node name="WorkshopHUD" type="CanvasLayer" unique_id=325778528]
+
+[node name="HUD" type="Control" parent="." unique_id=913350125]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Time_Label" type="Label" parent="HUD" unique_id=2100715108]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 10.0
+offset_right = 152.0
+offset_bottom = 24.0
+grow_horizontal = 2
+text = "TIME PAUSED"
+label_settings = SubResource("LabelSettings_workshop")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Coin_Label" type="Label" parent="HUD" unique_id=1324099748]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_right = -24.0
+offset_bottom = 24.0
+text = "STARS: 0"
+label_settings = SubResource("LabelSettings_workshop")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Welcome_Label" type="Label" parent="HUD" unique_id=656578548]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = -39.0
+offset_right = 168.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_ccuap")
+text = "Welcome to Santa's Workshop
+
+Even Santa needs a little break..."
+label_settings = SubResource("LabelSettings_workshop")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_yg4nq")

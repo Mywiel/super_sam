@@ -768,17 +768,47 @@ scale = Vector2(0.2, 0.2)
 texture = ExtResource("20_r3qk5")
 
 [node name="Snowflake" type="Sprite2D" parent="Objects" unique_id=393278341]
-position = Vector2(6963, -79)
+position = Vector2(6940, -35)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("21_kkjk3")
 
 [node name="Snowflake2" type="Sprite2D" parent="Objects" unique_id=555728663]
-position = Vector2(7124, -96)
+position = Vector2(7048, -38)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("21_kkjk3")
 
 [node name="Snowflake3" type="Sprite2D" parent="Objects" unique_id=1675735424]
-position = Vector2(7043, -128)
+position = Vector2(6995, -94)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("21_kkjk3")
+
+[node name="Snowflake4" type="Sprite2D" parent="Objects" unique_id=1215503652]
+position = Vector2(7207, -126)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("21_kkjk3")
+
+[node name="Snowflake6" type="Sprite2D" parent="Objects" unique_id=14872724]
+position = Vector2(7068, -157)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("21_kkjk3")
+
+[node name="Snowflake7" type="Sprite2D" parent="Objects" unique_id=2135289382]
+position = Vector2(7263, -95)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("21_kkjk3")
+
+[node name="Snowflake8" type="Sprite2D" parent="Objects" unique_id=349560959]
+position = Vector2(7307, -151)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("21_kkjk3")
+
+[node name="Snowflake9" type="Sprite2D" parent="Objects" unique_id=1871282533]
+position = Vector2(7170, -205)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("21_kkjk3")
+
+[node name="Snowflake5" type="Sprite2D" parent="Objects" unique_id=399013939]
+position = Vector2(7125, -109)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("21_kkjk3")
 
